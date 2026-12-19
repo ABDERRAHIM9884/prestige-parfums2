@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nuit: #130a10;
+  --color-vin: #3b1632;
+  --color-vin2: #5a2548;
+  --color-rose: #f6e7ea;
+  --color-or: #b8904d;
+  --color-or-clair: #e3c58a;
+  --color-or2: #9c7539;
+  --color-ivoire: #fbf6f1;
+  --color-texte: #2b1a27;
+  --color-gris: #7c6a76;
+  --color-ligne: #e9d8dc;
+  --color-erreur: #b3261e;
+  --font-sans: Jost, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  body {
+    @apply bg-ivoire text-texte font-sans leading-relaxed;
+  }
+  h1, h2, h3 {
+    @apply font-serif font-semibold;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-or);
+    outline-offset: 2px;
+  }
+}
+
+/* Arabe : polices dédiées */
+html[lang="ar"] {
+  --font-sans: Tajawal, system-ui, sans-serif;
+  --font-serif: Amiri, Georgia, serif;
+}
+
+/* Détails d'interaction */
+@keyframes bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+@layer base {
+  button:not(:disabled) {
+    transition: scale 0.12s ease;
+  }
+  button:not(:disabled):active {
+    scale: 0.97;
+  }
+}
